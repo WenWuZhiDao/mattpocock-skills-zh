@@ -1,0 +1,5 @@
+interface:
+  display_name: "复盘"
+  short_description: "对一次编码会话进行复盘。"
+policy:
+  allow_implicit_invocation: false

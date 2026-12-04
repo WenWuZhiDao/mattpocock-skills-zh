@@ -2,41 +2,105 @@
 
 只有一套安装说法，一种措辞。`README.md`、`.changeset/*`，以及 `docs/` 下的每个页面都必须说**这一套**，别无其他。要改就先在这里改，然后再传播出去。
 
-`mattpocock-skills` 列在 **Claude Code 的官方市场**中——配置名为 `claude-plugins-official`，源仓库为 `anthropics/claude-plugins-official`——每个 Claude Code 安装开箱即带这个市场。无需先添加任何市场。官方 Anthropic 市场默认启用自动更新（[discover-plugins](https://code.claude.com/docs/en/discover-plugins)），所以「更新会自动到达」是一个真实的断言，而非一厢情愿。
+## 优先使用受管理的安装方式
 
-## Claude Code —— 插件
+首先介绍能够自行更新的安装方式。只有在智能体没有这类安装方式时，才退回到 skills.sh，并标注为「手动更新」。只有无需用户运行命令就能更新的途径，才称为受管理的安装。若需要一次性开启某项设置，就把说明放在安装命令旁边。不要承诺「即时」更新。
+
+Claude Code 从其官方市场 `claude-plugins-official` 安装。其他所有受管理的途径都从本仓库自己的市场安装，即 `.claude-plugin/marketplace.json` 和 `plugin.json`。这些途径只有在 `plugin.json` 的 `version` 变化时才会重新安装。Release 工作流运行 `npm run version`，将 `package.json` 中的版本复制到该字段，因此用户会在「chore: version skills」PR 合并时收到一个发布版本。
+
+| 智能体 | 安装途径 | 会自行更新吗？ |
+| --- | --- | --- |
+| Claude Code | `@claude-plugins-official` | 会，默认开启 |
+| Codex | `@mattpocock` 市场 | 会，默认在启动时更新 |
+| Copilot CLI | `@mattpocock` 市场 | 会，需先一次性设置 `autoUpdate: true` |
+| VS Code | Chat: Install Plugin From Source | 会，默认每天更新 |
+| Gemini CLI | `gemini skills install`（复制文件） | 不会。Gemini 扩展需要扁平的 `skills/<name>/` 布局 |
+| 其他所有智能体 | skills.sh | 不会。运行 `npx skills update`，并重新运行 `add` 获取新增技能 |
+
+来源（2026-10-08）：Codex `core-plugins/src/manager.rs`；Copilot [cli-config-dir-reference](https://docs.github.com/en/copilot/reference/copilot-cli-reference/cli-config-dir-reference)；VS Code `pluginAutoUpdate.ts`；Gemini `skillLoader.ts`。
+
+还没有人用 Auggie、Droid、Qwen 或 Goose 验证过本仓库，因此在有人验证之前，它们仍使用 skills.sh。
+
+## Claude Code
 
 <canonical-block name="claude-code">
 
 ```bash
-claude plugins install mattpocock-skills
+claude plugin install mattpocock-skills@claude-plugins-official
 ```
 
-或者，在会话内：
-
-```
-/plugin install mattpocock-skills
-```
-
-它在 Claude Code 的官方市场里，所以无需先添加任何东西，更新也会自动到达。
+默认自动更新。
 
 </canonical-block>
 
-## Codex 及其他智能体 —— skills.sh
+## Codex
 
-该插件仅限 Claude Code。在其他任何地方，[skills.sh](https://skills.sh/mattpocock/skills) 会把可编辑的技能文件复制进项目。在 `README.md` 上使用整套形式：
-
-<canonical-block name="skills-sh-whole-set">
+<canonical-block name="codex">
 
 ```bash
-npx skills@latest add mattpocock/skills
+codex plugin marketplace add mattpocock/skills
+codex plugin add mattpocock-skills@mattpocock
 ```
 
-挑选你想要的技能，以及要在哪些编码智能体上安装它们。**安装器让你选择要拿哪些技能——确保 `setup-matt-pocock-skills` 是其中之一。**
+在启动时自动更新。
 
 </canonical-block>
 
-……以及在单独提到某一个技能的任何地方使用单技能形式。注意 **`docs/` 页面不是这个文案块的消费者**：ai-hero 会在正文上方渲染安装小组件，因此一个把命令写出来的页面会重复它。见 [writing-docs.md](./writing-docs.md)。
+## GitHub Copilot（CLI 和 VS Code）
+
+使用市场，而不是 `copilot plugin install mattpocock/skills`。Copilot 已弃用直接从仓库安装的方式，且这种方式无法自动更新。`extraKnownMarketplaces` 条目遵循文档中的结构，但还没有人实际运行验证过。
+
+<canonical-block name="copilot">
+
+```bash
+copilot plugin marketplace add mattpocock/skills
+copilot plugin install mattpocock-skills@mattpocock
+```
+
+然后，一次性向 `~/.copilot/settings.json` 加入：
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "mattpocock": { "source": { "source": "github", "repo": "mattpocock/skills" }, "autoUpdate": true }
+  }
+}
+```
+
+在 VS Code 中，运行 **Chat: Install Plugin From Source**，并输入 `https://github.com/mattpocock/skills`。它会每天更新。
+
+</canonical-block>
+
+## Gemini CLI
+
+Gemini 不读取 `.claude-plugin`，且 `--path` 只接受一个分桶。分别安装两个推广桶，恰好就能获得全部推广技能（27 个技能，已于 2026-10-07 验证）。
+
+<canonical-block name="gemini">
+
+```bash
+gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering
+gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity
+```
+
+重新运行这两条命令来更新。
+
+</canonical-block>
+
+## 其他所有智能体，或可编辑文件（skills.sh）
+
+`-a` 用于预选智能体。注释中的每个智能体都在 2026-10-07 运行验证过。优先使用 skills.sh，而非智能体自己的仓库安装器，例如 `amp skill add` 或 `pi install git:…`，因为后两者还会安装 `misc/` 和 `in-progress/`。`npx skills update` 会跳过上次运行 `add` 后上游新增的技能，因此安装文案要求用户重新运行 `add`。
+
+<canonical-block name="other-agents">
+
+```bash
+npx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
+```
+
+安装器询问要获取哪些技能时，请包含 `setup-matt-pocock-skills`。要更新，运行 `npx skills@latest update`；要获取新增技能，则重新运行 `add`。
+
+</canonical-block>
+
+在单独提及某个技能的地方使用单技能形式。`docs/` 页面不使用这个文案块，因为 ai-hero 会在正文上方渲染安装小组件。见 [writing-docs.md](./writing-docs.md)。
 
 <canonical-block name="skills-sh-one-skill">
 
@@ -50,12 +114,8 @@ npx skills@latest update <name>
 
 </canonical-block>
 
-`skills@latest` 是这三处中固定的写法。`docs/` 下的页面过去带有它们自己的这些命令副本；那些块现在被删除而非修正，因为站点会自行渲染安装命令。
+所有地方统一固定写作 `skills@latest`。
 
 ## 两条途径互斥
 
-插件是一个受管、只读、供你订阅的捆绑包。skills.sh 写入的是你拥有并编辑的文件。两个都装会让用户拥有每个技能各两份——一定要说「二选一」。
-
-## 不是安装说法
-
-`.claude-plugin/marketplace.json` 让仓库自身成为一个单插件市场（`/plugin marketplace add mattpocock/skills`，然后 `/plugin install mattpocock-skills@mattpocock`）。官方列表取代了它。它作为直接安装本仓库——某个未发布的提交，或一个分叉——的后备方案被保留，并且**不**对用户公开文档。
+插件是一个受管理、只读、供你订阅的捆绑包。skills.sh 写入的是你拥有并编辑的文件。两者都安装会让用户的每个技能都有两份：务必说明「二选一」。

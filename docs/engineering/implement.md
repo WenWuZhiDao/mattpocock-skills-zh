@@ -2,11 +2,11 @@
 
 `implement` 构建已经决定好的工作。你把它指向一个[工单](https://www.aihero.dev/ai-coding-dictionary/ticket)、一份[规格](https://www.aihero.dev/ai-coding-dictionary/spec)，或你刚在对话中商定的计划，它写代码、在接缝处驱动 [tdd](https://aihero.dev/skills-tdd)、边写边做类型检查、在结尾运行 [code-review](https://aihero.dev/skills-code-review)，并提交到当前分支。
 
-它从不重启计划。没有访谈、没有澄清轮、没有对不同方案的提议。上游敲定的任何东西都是输入，而这个技能的全部工作就是把它变成一次提交。这正是它与对着一个全新[代理](https://www.aihero.dev/ai-coding-dictionary/agent)敲「构建这个」的区别——后者会乐呵呵地边构建边重新设计这项工作。
+它从不重启计划。没有访谈、没有澄清轮、没有对不同方案的提议。上游敲定的任何东西都是输入，而这个技能的全部工作就是把它变成一次提交。这正是它与对着一个全新[代理](https://www.aihero.dev/ai-coding-dictionary/agent)敲「构建这个」的区别，后者会乐呵呵地边构建边重新设计这项工作。
 
 ## 何时使用它
 
-你通过输入 `/implement` 来调用它——代理不会主动使用它。它发布时带着 `disable-model-invocation: true`，所以其他任何技能也无法调用它。凡是 [ask-matt](https://aihero.dev/skills-ask-matt) 或 [to-tickets](https://aihero.dev/skills-to-tickets) 说「然后逐工单 `/implement`」的地方，那都是给你的指令，而非代理会不经提示就做的事。
+你通过输入 `/implement` 来调用它，代理不会主动使用它。它发布时带着 `disable-model-invocation: true`，所以其他任何技能也无法调用它。凡是 [ask-matt](https://aihero.dev/skills-ask-matt) 或 [to-tickets](https://aihero.dev/skills-to-tickets) 说「然后逐工单 `/implement`」的地方，那都是给你的指令，而非代理会不经提示就做的事。
 
 工作当前在哪里，决定了这是不是对的技能：
 
@@ -54,17 +54,15 @@
 
 **我能一次把它指向我所有的工单，或并行跑好几个吗？**
 
-不能。一次调用，一个工单。跨工单队列的批量派发和[子代理](https://www.aihero.dev/ai-coding-dictionary/subagent)扇出都被反复要求，而两者都不存在。在一个检出里并排跑好几个 `/implement` 会话比不受支持更糟：一份现场报告描述了一个会话里的 `git commit --amend` 落到了另一个会话的提交上、一个 stash 从 `refs/stash` 里消失、以及提交落到了错误的分支上，全都在一个下午横跨三个 issue 里发生。这些会话共享一个工作目录、一个索引、一个 HEAD。Git worktree 是社区的绕行之法，且请注意 `refs/stash` 在 worktree 之间也是共享的，所以单靠 worktree 并不能修复 stash 那种情况。如果你今天想要并行，那是你自己在拼装它。
+`/implement` 不行：一次调用，一张工单。要在一次运行中完成整份规格，使用 [implement-spec](https://aihero.dev/skills-implement-spec)。它把就绪前沿上的每张工单交给独立 worktree 中的[子代理](https://www.aihero.dev/ai-coding-dictionary/subagent)，再把结果合并到同一条集成分支。在同一检出目录中并排运行多个 `/implement` 会话，比「不支持」更糟。一份实地报告描述，同一下午、三个 issue 间，一个会话的 `git commit --amend` 落在了另一个会话的提交上，stash 从 `refs/stash` 消失，提交落到了错误分支。会话共享同一个工作目录、index 和 HEAD。用户用 git worktree 规避，但 `refs/stash` 在 worktree 间也共享，因此单靠 worktree 解决不了 stash 的问题。
 
 **它能开一个 pull request 而不是提交吗？**
 
-未内置。它径直提交到当前分支，好几个人觉得这太急切：代码在他们有机会验证它是否工作之前就落地了。没有配置开关，也没有 PR 模式。人们在调用里覆盖它（「提交到一个分支并开一个 PR」），或者通过编辑他们本地的技能副本来做。
+没有内建支持。它直接提交到当前分支。有些人认为太急，因为代码在他们有机会验证是否生效之前就已经提交了。没有配置开关，也没有 PR 模式。人们会在调用时覆盖它（「提交到一个分支并创建 PR」），或编辑本地技能副本。当智能体确实撰写 PR 时，[pr](https://aihero.dev/skills-pr) 会规定正文形状。
 
-**`code-review` 说它看不到我的改动。**
+**我能把评审移出这次运行吗？**
 
-`code-review` 评审的是 `git diff <固定点>...HEAD`，它排除已暂存和工作区的改动。`implement` 在提交之前运行它，所以除非已有一次中间提交，否则那个差异里没有东西可评审。多人报告过此事，且两边都未修复。先提交，再对着你分叉出来的那个点评审。
-
-另外，有些人刻意根本不想在运行内部做评审，因为一个评审自己刚写的代码的代理会偏向自己的解法。在一个全新会话里对着一个固定点运行 [code-review](https://aihero.dev/skills-code-review) 是一个正当的替代，也正是那个技能在独立子代理里跑它两个维度的同一原因。
+可以。有些人不想把评审放在里面，因为智能体评审自己刚写的代码，会偏向自己的方案。在全新会话里，对着固定点运行 [code-review](https://aihero.dev/skills-code-review)，是合理的替代方案。同样的偏差也是那个技能把两个轴分给独立子代理的原因。
 
 **一个工单烧掉了 15 万 token。我用错了吗？**
 
@@ -72,12 +70,12 @@
 
 **在一个全新会话里 `/implement #2` 却干了一件完全不相关的事。**
 
-`#2` 是对着代理能看到的任何带编号的列表来解析的，在一个全新会话里那可能是一个 todo 文件、一个清单，或另一份工作列表，而非已配置的追踪器。这个解析是自信的、而非默认失败关闭的，所以错误在它已经开始之前并不明显。传入完整引用，即 issue URL 或 `owner/repo#2`，并要它在开始之前把标题回读给你确认。
+智能体把 `#2` 解析到了上下文中的另一个编号列表，例如 todo 文件或检查清单，而非配置的追踪器。`implement` 现在会从问题追踪器获取传入的引用，并在开始前说明其标题；引用有歧义时会提问。检查标题是否与你想要的工单一致；传入 issue URL 或 `owner/repo#2` 可以彻底消除歧义。
 
 ## 它生效的标志
 
 - 会话以读工单或规格、并复述它将构建什么开场，而不是问你要构建什么。
-- 你能在轨迹里看到一次实际的 `/tdd` 调用，而不只是测试在差异里冒出来。
+- 你能在执行轨迹中看到真正的 `tdd` Skill 工具调用，而非仅仅看到 diff 中出现了测试。
 - 类型检查和单个测试文件在运行期间反复运行，完整套件在临近结尾时跑一次。
 - 运行在你无需提示它继续的情况下抵达一次在你当前分支上的提交。
 - 差异是一个工单量的改动：一个穿过每一层的垂直切片，而不是好几个工单被一并扫进来。
@@ -87,10 +85,10 @@
 `implement` 是主链的构建步骤，倒数第二：
 
 ```txt
-grill-with-docs → to-spec → to-tickets → implement → code-review
+grill-with-docs → to-spec → to-tickets → implement → code-review → retro
 ```
 
-它的邻居是 [to-tickets](https://aihero.dev/skills-to-tickets)（它产出 `implement` 消费的工单，并声明决定其顺序的阻塞边）、[tdd](https://aihero.dev/skills-tdd)（它在每个接缝处内部驱动的那个）、以及 [code-review](https://aihero.dev/skills-code-review)（它在提交前运行的那个）。它位于规划技能的下游并信任它们。它不重新验证交给它的东西的形状，所以一张结构糟糕的地图或一个横向分层的工单会被照原样构建。
+它的邻居是 [to-tickets](https://aihero.dev/skills-to-tickets)（它产出其消费的工单，并声明决定其顺序的阻塞边）、[tdd](https://aihero.dev/skills-tdd)（它在每个接缝处内部驱动的那个）、以及 [code-review](https://aihero.dev/skills-code-review)（它在提交前运行的那个）。它位于规划技能的下游并信任它们。它不重新验证交给它的东西的形状，所以一张结构糟糕的地图或一个横向分层的工单会被照原样构建。
 
 那份信任正是 [wayfinder](https://aihero.dev/skills-wayfinder) 在 [to-spec](https://aihero.dev/skills-to-spec) 处汇入主链、而非把它的地图直接绕进 `implement` 的原因。只有当工作最终确实很小时，才从一张地图直接去 `implement`。
 

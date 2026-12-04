@@ -1,0 +1,45 @@
+name: 想法或反馈
+description: 基于你观察到的失败，对现有技能提出修改。每个 issue 只提出一项修改。
+labels: [enhancement, needs-triage]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        本仓库的内容经过筛选。一个想法只有**同时**满足 [`SCOPE.md`](https://github.com/mattpocock/skills/blob/main/SCOPE.md) 中的两条标准，才会保持开启：
+
+        1. **观察到的失败**：描述真实会话中出错的事情，而非假设性的改进。
+        2. **符合理念**：不属于 [`.out-of-scope/`](https://github.com/mattpocock/skills/tree/main/.out-of-scope) 中的任何条目，也不是配置选项、针对特定运行环境的分支或个人工作流调整。
+
+        不接受新增技能。`misc/` 技能已冻结。
+  - type: checkboxes
+    id: read-scope
+    attributes:
+      label: 提交之前
+      options:
+        - label: 我已阅读 `SCOPE.md` 并检查 `.out-of-scope/`，本请求不属于两者已涵盖的内容。
+          required: true
+        - label: 本 issue 只涉及一个问题。
+          required: true
+        - label: 我已搜索开启和关闭的 issue，确认没有重复。
+          required: true
+  - type: input
+    id: skill
+    attributes:
+      label: 技能
+      description: 要修改哪个现有技能。
+    validations:
+      required: true
+  - type: textarea
+    id: observed
+    attributes:
+      label: 哪里出了错
+      description: 技能未能胜任的真实会话。你运行了什么、它做了什么、为什么这构成问题。请包含运行环境和模型。
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: 建议的修改
+      description: 能解决问题的最小修改。描述即可，不要粘贴重写的 SKILL.md。
+    validations:
+      required: true

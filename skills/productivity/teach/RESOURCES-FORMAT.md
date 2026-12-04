@@ -9,9 +9,9 @@
 
 ## Knowledge
 
-- [Book: _The Science and Practice of Strength Training_ — Zatsiorsky & Kraemer](https://example.com)
+- [Book: _The Science and Practice of Strength Training_ by Zatsiorsky & Kraemer](https://example.com)
   关于训练计划与适应的基础性文本。用于：任何涉及周期化、恢复、强度区间的内容。
-- [Article: "How Much Should I Train?" — Greg Nuckols (Stronger By Science)](https://example.com)
+- [Article: "How Much Should I Train?" by Greg Nuckols (Stronger By Science)](https://example.com)
   基于证据的训练量界标综述。用于：每个肌群每周的组数目标。
 
 ## Wisdom (Communities)

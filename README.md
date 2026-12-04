@@ -12,7 +12,7 @@
 
 [![skills.sh](https://skills.sh/b/mattpocock/skills)](https://skills.sh/mattpocock/skills)
 
-这是我每天用来做真正工程 —— 而非「凭感觉写代码」（vibe coding）—— 的智能体技能。
+这是我每天用来做真正工程，而非「凭感觉写代码」（vibe coding）的智能体技能。
 
 开发真正的应用程序很难。GSD、BMAD 和 Spec-Kit 这类方法试图通过接管整个流程来提供帮助。但这样一来，它们剥夺了你的控制权，也让流程中的 bug 变得难以解决。
 
@@ -24,7 +24,7 @@
 
 ## 安装（30 秒搞定）
 
-两种入口，两种理念。**[Claude Code 插件](https://code.claude.com/docs/en/plugins)**将整套技能作为一个受管理的只读捆绑包安装，并在我发布更新时随之更新 —— 你是订阅，而不是 fork。**[skills.sh](https://skills.sh/mattpocock/skills)** 将可编辑的技能文件复制进你的项目，因此你可以对它们进行改造，把它们变成你自己的。二选一即可 —— 两种都装会让你每个技能都拥有两份。
+插件会自行更新。[skills.sh](https://skills.sh/mattpocock/skills) 将可编辑的文件复制到你的项目中，由你手动更新。每种智能体二选一，因为两者都安装会让每个技能都有两份。
 
 ### 1. 获取技能
 
@@ -32,42 +32,67 @@
 <summary><strong>Claude Code</strong></summary>
 
 ```bash
-claude plugins install mattpocock-skills
+claude plugin install mattpocock-skills@claude-plugins-official
 ```
 
-或者，在会话内：
-
-```
-/plugin install mattpocock-skills
-```
-
-它位于 Claude Code 的官方市场中，因此无需先添加任何东西，更新也会自动送达。
+默认自动更新。
 
 </details>
 
 <details>
-<summary><strong>Codex 及其他智能体</strong></summary>
+<summary><strong>Codex</strong></summary>
 
 ```bash
-npx skills@latest add mattpocock/skills
+codex plugin marketplace add mattpocock/skills
+codex plugin add mattpocock-skills@mattpocock
 ```
 
-挑选你想要的技能，以及要将它们安装到哪些编码智能体上。**安装器允许你选择要取用哪些技能 —— 请确保 `setup-matt-pocock-skills` 是其中之一。**
-
-原生 Codex 插件已在路线图上 —— 见 [`.agents/adr/0002-ship-as-a-claude-code-plugin.md`](./.agents/adr/0002-ship-as-a-claude-code-plugin.md)。
+在启动时自动更新。
 
 </details>
 
 <details>
-<summary><strong>面向爱折腾的人</strong></summary>
-
-在任何智能体上使用同一个安装器 —— 包括 Claude Code：
+<summary><strong>GitHub Copilot</strong>（CLI 和 VS Code）</summary>
 
 ```bash
-npx skills@latest add mattpocock/skills
+copilot plugin marketplace add mattpocock/skills
+copilot plugin install mattpocock-skills@mattpocock
 ```
 
-它会把技能作为你拥有、可编辑的普通文件写入你的仓库。不会有任何东西在你背后偷偷更新；想要我的最新改动时，用 `npx skills update` 拉取。
+然后，一次性向 `~/.copilot/settings.json` 加入：
+
+```json
+{
+  "extraKnownMarketplaces": {
+    "mattpocock": { "source": { "source": "github", "repo": "mattpocock/skills" }, "autoUpdate": true }
+  }
+}
+```
+
+在 VS Code 中，运行 **Chat: Install Plugin From Source**，并输入 `https://github.com/mattpocock/skills`。它会每天更新。
+
+</details>
+
+<details>
+<summary><strong>Gemini CLI</strong>（手动更新）</summary>
+
+```bash
+gemini skills install https://github.com/mattpocock/skills.git --path skills/engineering
+gemini skills install https://github.com/mattpocock/skills.git --path skills/productivity
+```
+
+重新运行这两条命令来更新。
+
+</details>
+
+<details>
+<summary><strong>其他所有智能体，或可编辑文件</strong>（手动更新）</summary>
+
+```bash
+npx skills@latest add mattpocock/skills -a <agent>  # cursor, opencode, devin, windsurf, amp, pi; omit -a to choose
+```
+
+安装器询问要获取哪些技能时，请包含 `setup-matt-pocock-skills`。要更新，运行 `npx skills@latest update`；要获取新增技能，则重新运行 `add`。
 
 </details>
 
@@ -75,11 +100,11 @@ npx skills@latest add mattpocock/skills
 
 在你的智能体中，每个仓库运行一次。它会：
 
-- 询问你想使用哪个问题追踪器（GitHub、Linear，或本地文件）
+- 询问你想使用哪个问题追踪器（GitHub、GitLab、本地文件，或你描述的其他任何方案）
 - 询问你在分诊时给票据打哪些标签（`/triage` 会用到标签）
 - 询问你想把我们创建的任何文档保存到哪里
 
-### 3. 搞定 —— 你已准备就绪。
+### 3. 搞定，你已准备就绪。
 
 ## 这些技能为何存在
 
@@ -91,14 +116,14 @@ npx skills@latest add mattpocock/skills
 >
 > David Thomas 与 Andrew Hunt，[《程序员修炼之道》](https://www.amazon.co.uk/Pragmatic-Programmer-Anniversary-Journey-Mastery/dp/B0833F1T3V)
 
-**问题所在**。软件开发中最常见的失败模式是错位（misalignment）。你以为开发者知道你想要什么。然后你看到他们构建出来的东西 —— 你才意识到，他们根本没理解你。
+**问题所在**。软件开发中最常见的失败模式是错位（misalignment）。你以为开发者知道你想要什么。然后你看到他们构建出来的东西，你才意识到，他们根本没理解你。
 
-到了 AI 时代，情况也一样。你与智能体之间存在沟通鸿沟。对此的解决办法是一次**拷问式会话（grilling session）** —— 让智能体就你正在构建的东西向你提出详尽的问题。
+到了 AI 时代，情况也一样。你与智能体之间存在沟通鸿沟。对此的解决办法是一次**拷问式会话（grilling session）**，让智能体就你正在构建的东西向你提出详尽的问题。
 
 **解决方案**是使用：
 
-- [`/grill-me`](./skills/productivity/grill-me/SKILL.md) —— 用于非代码场景
-- [`/grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md) —— 与 [`/grill-me`](./skills/productivity/grill-me/SKILL.md) 相同，但增加了更多好料（见下文）
+- [`/grill-me`](./skills/productivity/grill-me/SKILL.md)：用于非代码场景
+- [`/grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md)：与 [`/grill-me`](./skills/productivity/grill-me/SKILL.md) 相同，但增加了更多好料（见下文）
 
 这些是我最受欢迎的技能。它们帮助你在动手之前与智能体对齐，并对你正在做的改动进行深入思考。每一次你想做出改动时都应使用它们。
 
@@ -119,7 +144,7 @@ npx skills@latest add mattpocock/skills
 示例
 </summary>
 
-这是一个来自我的 `course-video-manager` 仓库的 [`CONTEXT.md`](https://github.com/mattpocock/course-video-manager/blob/076a5a7a182db0fe1e62971dd7a68bcadf010f1c/CONTEXT.md) 示例。哪一句更容易读懂？
+这是一个来自我的 `course-video-manager` 仓库的[术语表](https://github.com/mattpocock/course-video-manager/blob/076a5a7a182db0fe1e62971dd7a68bcadf010f1c/CONTEXT.md)示例（固定提交中的文件仍名为 `CONTEXT.md`，早于这些技能重命名该约定的时间）。哪一句更容易读懂？
 
 - **之前**："当课程某个章节里的一节课被『变为真实』（即在文件系统中被赋予一个位置）时会出问题"
 - **之后**："物化级联（materialization cascade）出问题了"
@@ -183,7 +208,7 @@ npx skills@latest add mattpocock/skills
 
 ## 参考
 
-这些技能沿一个轴划分 —— 谁可以调用它们。**用户调用型**技能只有在你键入它们时才可触达（例如 `/grill-me`）；它们的职责是编排。**模型调用型**技能可以由你调用，_也可_在任务契合时由智能体自动触达；它们承载可复用的纪律。用户调用型技能可以调用模型调用型技能，但绝不会调用另一个用户调用型技能。
+这些技能沿一个轴划分：谁可以调用它们。**用户调用型**技能只有在你键入它们时才可触达（例如 `/grill-me`）；它们的职责是编排。**模型调用型**技能可以由你调用，_也可_在任务契合时由智能体自动触达；它们承载可复用的纪律。用户调用型技能可以调用模型调用型技能，但绝不会调用另一个用户调用型技能。
 
 ### 工程（Engineering）
 
@@ -191,27 +216,29 @@ npx skills@latest add mattpocock/skills
 
 **用户调用型**
 
-- **[ask-matt](./skills/engineering/ask-matt/SKILL.md)** —— 询问哪个技能或流程适合你的处境。是本仓库中用户调用型技能之上的一个路由器。
-- **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)** —— 拷问式会话，同时构建你项目的领域模型，磨砺术语并就地更新 `CONTEXT.md` 与 ADR。
-- **[triage](./skills/engineering/triage/SKILL.md)** —— 让问题在分诊角色的状态机中流转。
-- **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)** —— 扫描代码库以寻找可加深的机会，将其呈现为可视化的 HTML 报告，然后就你所挑选的那一项进行拷问。
-- **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)** —— 为工程技能配置本仓库（问题追踪器、分诊标签、领域文档布局）。在使用其他工程技能之前，每个仓库运行一次。
-- **[to-spec](./skills/engineering/to-spec/SKILL.md)** —— 将当前对话转化为一份规格并发布到问题追踪器。无需访谈 —— 只是把你们已经讨论过的内容综合起来。
-- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)** —— 把任何计划、规格或对话拆解为一组「曳光弹（tracer-bullet）」票据，每一条都声明其阻塞边（blocking edges）—— 以文本形式写在本地文件中，或作为真实追踪器上的原生阻塞链接。
-- **[implement](./skills/engineering/implement/SKILL.md)** —— 构建某份规格或一组票据所描述的工作，在预先约定的接缝处驱动 `/tdd`，并在提交前以 `/code-review` 收尾。
-- **[wayfinder](./skills/engineering/wayfinder/SKILL.md)** —— 将一大块工作（超出单个智能体会话所能容纳的规模）规划为问题追踪器上一张由决策票组成的共享地图 —— 逐一解决它们，直到通往目的地的道路清晰可见。
+- **[ask-matt](./skills/engineering/ask-matt/SKILL.md)**：询问哪个技能或流程适合你的处境。是本仓库中用户调用型技能之上的一个路由器。
+- **[grill-with-docs](./skills/engineering/grill-with-docs/SKILL.md)**：拷问式会话，同时构建你项目的领域模型，磨砺术语并就地更新 `GLOSSARY.md` 与 ADR。
+- **[triage](./skills/engineering/triage/SKILL.md)**：让问题在分诊角色的状态机中流转。
+- **[improve-codebase-architecture](./skills/engineering/improve-codebase-architecture/SKILL.md)**：扫描代码库以寻找可加深的机会，将其呈现为可视化的 HTML 报告，然后就你所挑选的那一项进行拷问。
+- **[setup-matt-pocock-skills](./skills/engineering/setup-matt-pocock-skills/SKILL.md)**：为工程技能配置本仓库（问题追踪器、分诊标签、领域文档布局）。在使用其他工程技能之前，每个仓库运行一次。
+- **[to-spec](./skills/engineering/to-spec/SKILL.md)**：将当前对话转化为一份规格并发布到问题追踪器。无需访谈，只是把你们已经讨论过的内容综合起来。
+- **[to-tickets](./skills/engineering/to-tickets/SKILL.md)**：把任何计划、规格或对话拆解为一组「曳光弹（tracer-bullet）」票据，每一条都声明其阻塞边（blocking edges），以文本形式写在本地文件中，或作为真实追踪器上的原生阻塞链接。
+- **[implement](./skills/engineering/implement/SKILL.md)**：构建某份规格或一组票据所描述的工作，在预先约定的接缝处驱动 `/tdd`，并在提交前以 `/code-review` 收尾。
+- **[implement-spec](./skills/engineering/implement-spec/SKILL.md)**：在一个集成分支上实现整个规格。将票据作为任务图处理，在已就绪的前沿并发运行实现子智能体，最大化并行度，然后以 `/code-review` 收尾。
+- **[wayfinder](./skills/engineering/wayfinder/SKILL.md)**：将一大块工作（超出单个智能体会话所能容纳的规模）规划为问题追踪器上一张由决策票组成的共享地图，逐一解决它们，直到通往目的地的道路清晰可见。
+- **[retro](./skills/engineering/retro/SKILL.md)**：在会话后建议改善编码智能体的环境（导航、自动化检查、编码标准、引导文件、工具），按严重程度从高到低排列。
 
 **模型调用型**
 
-- **[prototype](./skills/engineering/prototype/SKILL.md)** —— 构建一个用完即弃的原型来回答某个设计问题 —— 用于状态/逻辑问题的单个可分享 HTML 文件，或若干可从单一路由切换的差异极大的 UI 变体。
-- **[diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md)** —— 针对棘手 bug 与性能回退的有纪律诊断回路：构建一个在此 bug 上会变红的反馈回路 → 最小化 → 提出假设 → 埋点观测 → 修复 → 回归测试。
-- **[research](./skills/engineering/research/SKILL.md)** —— 针对高可信度的一手来源调查某个问题，并将发现作为一个带引用的 Markdown 文件捕获到仓库中，以后台智能体方式运行。
-- **[tdd](./skills/engineering/tdd/SKILL.md)** —— 采用红-绿-重构回路的测试驱动开发。一次一个纵向切片地构建功能或修复 bug。
-- **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)** —— 主动构建并磨砺项目的领域模型 —— 对照术语表挑战各个术语，用边界情形场景进行压力测试，并就地更新 `CONTEXT.md` 与 ADR。
-- **[codebase-design](./skills/engineering/codebase-design/SKILL.md)** —— 用于设计深模块的共享纪律与词汇：将大量行为置于一个小接口之后，安放在一个干净的接缝处，并可通过该接口进行测试。
-- **[code-review](./skills/engineering/code-review/SKILL.md)** —— 对自某个固定点以来的 diff 进行双轴审查：**标准（Standards）**（它是否遵循仓库的编码标准，外加一条 Fowler 坏味道基线？）与**规格（Spec）**（它是否忠实实现了发起的问题/规格？），作为并行子智能体运行，以免二者相互污染。
-- **[resolving-merge-conflicts](./skills/engineering/resolving-merge-conflicts/SKILL.md)** —— 逐个冲突块地处理一次进行中的 git 合并或变基冲突，依据可追溯到各方一手来源的意图来解决，然后完成该操作 —— 绝不使用 `--abort`。
-- **[wizard](./skills/engineering/wizard/SKILL.md)** —— 生成一个交互式 bash 向导，引导人类完成只有他们才能执行的步骤：预置基础设施、设置凭据或 CI 密钥、走完一个不熟悉的第三方仪表盘，或执行一次一次性的迁移或切换。
+- **[prototype](./skills/engineering/prototype/SKILL.md)**：构建一个用完即弃的原型来回答某个设计问题，可以是用于状态/逻辑问题的单个可分享 HTML 文件，或若干可从单一路由切换的差异极大的 UI 变体。
+- **[diagnosing-bugs](./skills/engineering/diagnosing-bugs/SKILL.md)**：针对棘手 bug 与性能回退的有纪律诊断回路：构建一个在此 bug 上会变红的反馈回路 → 最小化 → 提出假设 → 埋点观测 → 修复 → 回归测试。
+- **[research](./skills/engineering/research/SKILL.md)**：针对高可信度的一手来源调查某个问题，并将发现作为一个带引用的 Markdown 文件捕获到仓库中，以后台智能体方式运行。
+- **[tdd](./skills/engineering/tdd/SKILL.md)**：采用红-绿-重构回路的测试驱动开发。一次一个纵向切片地构建功能或修复 bug。
+- **[domain-modeling](./skills/engineering/domain-modeling/SKILL.md)**：主动构建并磨砺项目的领域模型：对照术语表挑战各个术语，用边界情形场景进行压力测试，并就地更新 `GLOSSARY.md` 与 ADR。
+- **[codebase-design](./skills/engineering/codebase-design/SKILL.md)**：用于设计深模块的共享纪律与词汇：将大量行为置于一个小接口之后，安放在一个干净的接缝处，并可通过该接口进行测试。
+- **[code-review](./skills/engineering/code-review/SKILL.md)**：对自某个固定点以来的 diff 进行双轴审查：**标准（Standards）**（它是否遵循仓库的编码标准，外加一条 Fowler 坏味道基线？）与**规格（Spec）**（它是否忠实实现了发起的问题/规格？），作为并行子智能体运行，以免二者相互污染。
+- **[pr](./skills/engineering/pr/SKILL.md)**：规定 pull request 正文的结构：用能解释改动的最小可视化作摘要，提供证明其有效的前后对比证据，并判断合并危险性（单向门或双向门，以及影响范围）。
+- **[wizard](./skills/engineering/wizard/SKILL.md)**：生成一个交互式 bash 向导，引导人类完成只有他们才能执行的步骤：预置基础设施、设置凭据或 CI 密钥、走完一个不熟悉的第三方仪表盘，或执行一次一次性的迁移或切换。
 
 ### 生产力（Productivity）
 
@@ -219,13 +246,13 @@ npx skills@latest add mattpocock/skills
 
 **用户调用型**
 
-- **[grill-me](./skills/productivity/grill-me/SKILL.md)** —— 就某个计划或设计接受不留情面的访谈，直到决策树的每个分支都被解决。
-- **[handoff](./skills/productivity/handoff/SKILL.md)** —— 将当前对话压缩成一份交接文档，以便另一个智能体能继续这项工作。
-- **[teach](./skills/productivity/teach/SKILL.md)** —— 跨多个会话教用户一项新技能或概念，将当前目录用作一个有状态的教学工作区。
-- **[to-questionnaire](./skills/productivity/to-questionnaire/SKILL.md)** —— 把一个你无法独自回答的决策，转化为一份面向那个唯一能回答的人的 Markdown 问卷 —— 异步填写，或在会议中一起填写。它就发送本身（发给谁、你需要拿回什么）对你进行拷问，而非就主题本身。
-- **[wait-what](./skills/productivity/wait-what/SKILL.md)** —— 在某条消息没能让你理解的那一刻就触发它。智能体会用你所缺失的上下文、以平实的英文、使用你的 `CONTEXT.md` 词汇，把它重新讲一遍。
+- **[grill-me](./skills/productivity/grill-me/SKILL.md)**：就某个计划或设计接受不留情面的访谈，直到决策树的每个分支都被解决。
+- **[handoff](./skills/productivity/handoff/SKILL.md)**：将当前对话压缩成一份交接文档，以便另一个智能体能继续这项工作。
+- **[teach](./skills/productivity/teach/SKILL.md)**：跨多个会话教用户一项新技能或概念，将当前目录用作一个有状态的教学工作区。
+- **[to-questionnaire](./skills/productivity/to-questionnaire/SKILL.md)**：把一个你无法独自回答的决策，转化为一份面向那个唯一能回答的人的 Markdown 问卷，异步填写或在会议中一起填写。它就发送本身（发给谁、你需要拿回什么）对你进行拷问，而非就主题本身。
+- **[wait-what](./skills/productivity/wait-what/SKILL.md)**：在某条消息没能让你理解的那一刻就触发它。智能体会用你所缺失的上下文、以平实的英文、使用你的 `GLOSSARY.md` 词汇，把它重新讲一遍。
 
 **模型调用型**
 
-- **[grilling](./skills/productivity/grilling/SKILL.md)** —— 就某个计划、决策或想法不留情面地访谈用户，直到决策树的每个分支都被解决。是 `grill-me`、`grill-with-docs`、`triage`、`wayfinder` 和 `improve-codebase-architecture` 背后可复用的访谈原语。
-- **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)** —— 为智能体撰写文档：技能、AGENTS.md/CLAUDE.md，以及智能体通过某个指针触达的任何文档。
+- **[grilling](./skills/productivity/grilling/SKILL.md)**：就某个计划、决策或想法不留情面地访谈用户，直到决策树的每个分支都被解决。是 `grill-me`、`grill-with-docs`、`triage`、`wayfinder` 和 `improve-codebase-architecture` 背后可复用的访谈原语。
+- **[writing-for-agents](./skills/productivity/writing-for-agents/SKILL.md)**：为智能体撰写文档：技能、AGENTS.md/CLAUDE.md，以及智能体通过某个指针触达的任何文档。

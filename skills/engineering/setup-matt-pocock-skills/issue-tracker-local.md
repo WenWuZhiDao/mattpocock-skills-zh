@@ -6,7 +6,7 @@
 
 - 一个功能一个目录：`.scratch/<feature-slug>/`
 - 规格是 `.scratch/<feature-slug>/spec.md`
-- 实现工单是每个工单一个文件，位于 `.scratch/<feature-slug>/issues/<NN>-<slug>.md`，从 `01` 开始编号——绝不用一个合并的工单文件
+- 实现工单是每个工单一个文件，位于 `.scratch/<feature-slug>/issues/<NN>-<slug>.md`，从 `01` 开始编号，绝不用一个合并的工单文件
 - 分诊状态记录为每个工单文件顶部附近的一行 `Status:`（角色字符串见 `triage-labels.md`）
 - 评论和对话历史追加到文件底部的一个 `## Comments` 标题下
 
@@ -22,7 +22,7 @@
 
 由 `/wayfinder` 使用。**地图**是一个文件，每个工单一个**子**文件。
 
-- **地图**：`.scratch/<effort>/map.md`——Notes / Decisions-so-far / Fog 正文。
+- **地图**：`.scratch/<effort>/map.md`：Notes / Decisions-so-far / Fog 正文。
 - **子工单**：`.scratch/<effort>/issues/NN-<slug>.md`，从 `01` 开始编号，正文里是问题。一行 `Type:` 记录工单类型（`research`/`prototype`/`grilling`/`task`）；一行 `Status:` 记录 `claimed`/`resolved`。
 - **阻塞**：顶部附近的一行 `Blocked by: NN, NN`。当它列出的每个文件都是 `resolved` 时，工单即解除阻塞。
 - **前沿**：扫描 `.scratch/<effort>/issues/` 里未关闭、未阻塞、未领取的文件；编号最小的胜出。

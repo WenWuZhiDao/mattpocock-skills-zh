@@ -82,7 +82,7 @@ npm run test
 
 暂存所有更改/创建的文件，并以这条信息提交：`Add pre-commit hooks (husky + lint-staged + prettier)`
 
-这会跑一遍新的预提交钩子 —— 是验证一切正常的良好冒烟测试。
+这会跑一遍新的预提交钩子：是验证一切正常的良好冒烟测试。
 
 ## 注意事项
 

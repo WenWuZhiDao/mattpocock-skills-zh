@@ -1,5 +1,109 @@
 # mattpocock-skills
 
+## 1.3.2
+
+### Patch Changes
+
+- [#1194](https://github.com/mattpocock/skills/pull/1194) [`b645f47`](https://github.com/mattpocock/skills/commit/b645f47de3e17ed3bf60586c9bebb8092e0f79fd) 感谢 [@mattpocock](https://github.com/mattpocock)！ `ask-matt` 现在会先读取技能的 `SKILL.md`，再说明它的作用或建议跳过某一步，而不是相信自己写的一行摘要（[#614](https://github.com/mattpocock/skills/issues/614)）。
+
+- [#1304](https://github.com/mattpocock/skills/pull/1304) [`5beb35b`](https://github.com/mattpocock/skills/commit/5beb35b040e3de97e54fa9e386d7e42d15c295c2) 感谢 [@mattpocock](https://github.com/mattpocock)！ `chief-of-staff` 现在把记忆存入一个 LLM wiki（一个 `index.md`，每个主题一页，通过摄取、查询和检查来维护），并将其写成历史记录：每项断言都带日期，每项关于代码的断言都引用其成立时的提交。
+
+- [#1208](https://github.com/mattpocock/skills/pull/1208) [`3da8c01`](https://github.com/mattpocock/skills/commit/3da8c01116264675eeefbd6e9d59c734de9095cc) 感谢 [@mattpocock](https://github.com/mattpocock)！ `code-review` 现在会在仓库中查找标准文件，并始终把 `CODING_STANDARDS.md` / `CONTRIBUTING.md` 交给 Standards 子智能体（[#1065](https://github.com/mattpocock/skills/issues/1065)）；在前台运行两个子智能体并使用它们返回的报告（[#1073](https://github.com/mattpocock/skills/issues/1073)）；通过已提供的追踪器文档解析问题追踪器，而非硬编码路径（[#937](https://github.com/mattpocock/skills/issues/937)）。
+
+- [#1209](https://github.com/mattpocock/skills/pull/1209) [`f3fc563`](https://github.com/mattpocock/skills/commit/f3fc5632f401156837ee3872f14fe33ccf1024ea) 感谢 [@mattpocock](https://github.com/mattpocock)！ `diagnosing-bugs` 阶段 5 现在要求智能体先将强制变异后的文件与干净副本做 `diff`，再相信测试变红，避免一个悄悄什么也没改的编辑被当成失败测试（[#955](https://github.com/mattpocock/skills/issues/955)）。
+
+- [#1187](https://github.com/mattpocock/skills/pull/1187) [`e0efb6e`](https://github.com/mattpocock/skills/commit/e0efb6e7435ebb420d8a25d6816ed1ebaa2d23d2) 感谢 [@mattpocock](https://github.com/mattpocock)！ 修复 GitHub 追踪器模板的外部 PR 列表查询，它此前会因 `authorAssociation` 失败（[#468](https://github.com/mattpocock/skills/issues/468)，感谢 @lofi-coding）。重新运行 `/setup-matt-pocock-skills` 以刷新 `docs/agents/issue-tracker.md`。
+
+- [#1169](https://github.com/mattpocock/skills/pull/1169) [`59db609`](https://github.com/mattpocock/skills/commit/59db609eb1e18aaf59b63284d0e52255aff0c63c) 感谢 [@mattpocock](https://github.com/mattpocock)！ `setup-matt-pocock-skills` 写入的 GitHub 问题追踪器模板，现在要求智能体只在用户自己的仓库中提交 issue，绝不提交到 `mattpocock/skills`，并在首次 `gh issue create` 前核对目标仓库。此前在本仓库克隆或 fork 中工作的智能体曾把自己的规格和票据提交到这里（[#541](https://github.com/mattpocock/skills/issues/541) 至 [#550](https://github.com/mattpocock/skills/issues/550)）。
+
+- [#1193](https://github.com/mattpocock/skills/pull/1193) [`95249b0`](https://github.com/mattpocock/skills/commit/95249b0b49782349740fd9b8c6ce32b4e59e497a) 感谢 [@mattpocock](https://github.com/mattpocock)！ `grilling` 为每个问题选择措辞，使「是」就表示接受推荐答案，避免同意时反而需要回答「否」（[#706](https://github.com/mattpocock/skills/issues/706)）。
+
+- [#1184](https://github.com/mattpocock/skills/pull/1184) [`4f4e943`](https://github.com/mattpocock/skills/commit/4f4e9433bbb7c4957ef33b1ea26686fb7c2a4cf4) 感谢 [@mattpocock](https://github.com/mattpocock)！ `handoff` 现在明确操作系统临时目录的位置（`$TMPDIR`，未设置则用 `/tmp`；Windows 上用 `%TEMP%`），使智能体不再猜测（[#272](https://github.com/mattpocock/skills/issues/272)）。
+
+- [#1189](https://github.com/mattpocock/skills/pull/1189) [`e48341a`](https://github.com/mattpocock/skills/commit/e48341a3d412cfeba4b9a79d3fd0331fc376ba82) 感谢 [@mattpocock](https://github.com/mattpocock)！ `implement` 现在通过 Skill 工具调用 `tdd` 和 `code-review`，不再只在文字中写 `/skill`，与 [#878](https://github.com/mattpocock/skills/issues/878) 保持一致。
+
+- [#1196](https://github.com/mattpocock/skills/pull/1196) [`6d6a5b9`](https://github.com/mattpocock/skills/commit/6d6a5b9072f47ee7ba1d972d8ce0ee98b7ed4394) 感谢 [@mattpocock](https://github.com/mattpocock)！ `implement` 会从问题追踪器获取传入的票据引用，在开始前说明其标题；引用有歧义时先询问（[#700](https://github.com/mattpocock/skills/issues/700)）。
+
+- [#1228](https://github.com/mattpocock/skills/pull/1228) [`ed0de59`](https://github.com/mattpocock/skills/commit/ed0de59eb5de8c2730a650cc69f588ffa64c1040) 感谢 [@mattpocock](https://github.com/mattpocock)！ `setup-matt-pocock-skills` 现在会先配置 Git 远程仓库，再写入 GitHub/GitLab 追踪器，避免生成无法访问的配置（[#1201](https://github.com/mattpocock/skills/issues/1201)）；并提议用 `git mv` 将旧的 `CONTEXT.md` / `CONTEXT-MAP.md` 改为 `GLOSSARY` 名称（[#1176](https://github.com/mattpocock/skills/issues/1176)）。GitHub 模板会先评论再关闭（[#873](https://github.com/mattpocock/skills/issues/873)），同时读取 PR 正文和评论（[#1138](https://github.com/mattpocock/skills/issues/1138)），将 **Blocking** 移入约定并使用原生 `gh` 标志（[#855](https://github.com/mattpocock/skills/issues/855)），明确统计未关闭阻塞项的命令（[#1118](https://github.com/mattpocock/skills/issues/1118)）。GitLab 模板用 `-O json` 列出 MR，并明确前沿查询的命令（[#1143](https://github.com/mattpocock/skills/issues/1143)）。重新运行 `/setup-matt-pocock-skills` 以刷新 `docs/agents/`。
+
+- [#1197](https://github.com/mattpocock/skills/pull/1197) [`5b7cade`](https://github.com/mattpocock/skills/commit/5b7cade4d68947f34dae71326a0ce89f09e22c9c) 感谢 [@mattpocock](https://github.com/mattpocock)！ `setup-matt-pocock-skills` 现在会在 GitHub/GitLab 上创建缺失的分诊标签（[#616](https://github.com/mattpocock/skills/issues/616)），修复 GitLab 模板的 `glab` 命令（[#635](https://github.com/mattpocock/skills/issues/635)），通过 `--json` 读取 GitHub issue，使标签和正文能够返回（[#733](https://github.com/mattpocock/skills/issues/733)），并明确 `triage-labels.md` 中的「Label in our tracker」列（[#801](https://github.com/mattpocock/skills/issues/801)）。重新运行 `/setup-matt-pocock-skills` 以刷新 `docs/agents/`。
+
+- [#1341](https://github.com/mattpocock/skills/pull/1341) [`7739eae`](https://github.com/mattpocock/skills/commit/7739eaed7f8f3915437a8def198a6d0d7206dbc7) 感谢 [@mattpocock](https://github.com/mattpocock)！ 派发子智能体的技能（`implement-spec`、`code-review`、`codebase-design`、`improve-codebase-architecture`、`wayfinder`、`research`、`grilling`、`chief-of-staff`）现在明确要求为每个子智能体开启全新的上下文窗口，而非分叉当前会话。一些运行环境（Codex）默认会分叉，这会破坏使用子智能体所要获得的干净上下文。
+
+- [#1192](https://github.com/mattpocock/skills/pull/1192) [`3f59913`](https://github.com/mattpocock/skills/commit/3f599139104dfceabc7754eeb91319802f85e042) 感谢 [@mattpocock](https://github.com/mattpocock)！ `tdd` 现在会为每个建议的接缝添加一行说明，解释能捕获什么、会漏掉什么，使选择接缝不再靠猜（[#607](https://github.com/mattpocock/skills/issues/607)）。
+
+- [#1183](https://github.com/mattpocock/skills/pull/1183) [`ad5400b`](https://github.com/mattpocock/skills/commit/ad5400b930b297b0c0cb231ff1ffe42a7da666aa) 感谢 [@mattpocock](https://github.com/mattpocock)！ `teach` 测验中正确答案的位置会在不同题目间变化（[#611](https://github.com/mattpocock/skills/issues/611)）。
+
+- [#1183](https://github.com/mattpocock/skills/pull/1183) [`ad5400b`](https://github.com/mattpocock/skills/commit/ad5400b930b297b0c0cb231ff1ffe42a7da666aa) 感谢 [@mattpocock](https://github.com/mattpocock)！ `teach` 将工作区写入运行命令时所在的目录，而非技能文件夹（[#377](https://github.com/mattpocock/skills/issues/377)）。
+
+- [#1188](https://github.com/mattpocock/skills/pull/1188) [`cffab50`](https://github.com/mattpocock/skills/commit/cffab50350e3d96688f63f890f4d7ca0e6007cfe) 感谢 [@mattpocock](https://github.com/mattpocock)！ `to-tickets` 将每张票据设为来源 issue 的子 issue（GitHub 追踪器模板现已提供命令）；当阻塞关系是原生边时，省略 `## Blocked by`。重新运行 `/setup-matt-pocock-skills` 以刷新 `docs/agents/issue-tracker.md`。感谢 @richardwhatever（[#554](https://github.com/mattpocock/skills/issues/554)）和 @adamslowe（[#262](https://github.com/mattpocock/skills/issues/262)）。
+
+- [#1181](https://github.com/mattpocock/skills/pull/1181) [`8295b8e`](https://github.com/mattpocock/skills/commit/8295b8e10d4cdb6cce772a56dda7b7c37075074d) 感谢 [@mattpocock](https://github.com/mattpocock)！ `wayfinder` 不再给地图或票据标记 `ready-for-agent`（[#518](https://github.com/mattpocock/skills/issues/518)），只使用真实 issue ID 写交叉引用（[#507](https://github.com/mattpocock/skills/issues/507)），不为研究分支创建 PR（[#576](https://github.com/mattpocock/skills/issues/576)），并按每张票据标签指定的类型解决它（[#625](https://github.com/mattpocock/skills/issues/625)）。感谢 @jcwayne、@baob、@rynz 和 @sponge-b0b。
+
+- [#1237](https://github.com/mattpocock/skills/pull/1237) [`49dd158`](https://github.com/mattpocock/skills/commit/49dd158d1076134a641b33efb035946536778336) 感谢 [@mattpocock](https://github.com/mattpocock)！ `wizard` 模板修复：`_existing` 会解码 `.env` 中双引号包裹的值，因此按 Enter 保留当前值时不再把引号也存入（[#1220](https://github.com/mattpocock/skills/issues/1220)）；阶段在 `run_wizard` 内运行，因此运行中编辑脚本不会让它中止（[#1142](https://github.com/mattpocock/skills/issues/1142)）；`tput clear` 失败时 `_clear` 回退到 ANSI（[#1081](https://github.com/mattpocock/skills/issues/1081)）；`write_env` 也会设置 shell 变量（[#1041](https://github.com/mattpocock/skills/issues/1041)）；移除未使用的 `RED`（[#1003](https://github.com/mattpocock/skills/issues/1003)）。
+
+- [#1198](https://github.com/mattpocock/skills/pull/1198) [`868c4cf`](https://github.com/mattpocock/skills/commit/868c4cf20cb7e08bc805c388ff1f305dbedd261a) 感谢 [@mattpocock](https://github.com/mattpocock)！ `wizard` 模板修复：`ask` 使用 Readline，因此方向键可以移动光标（[#741](https://github.com/mattpocock/skills/issues/741)）；`write_env` 用单引号包裹值，使空格、`#`、`$` 和引号经 `source` 与 dotenv 读取后仍保持原样（[#770](https://github.com/mattpocock/skills/issues/770)）；找不到浏览器打开工具时，`open_url` 会输出请自行打开的警告（[#774](https://github.com/mattpocock/skills/issues/774)）；`write_env` 会透过符号链接写入 `.env`，并保持现有文件的权限模式（[#811](https://github.com/mattpocock/skills/issues/811)）；`ask` 和 `ask_secret` 在 EOF 时失败，而非循环（[#852](https://github.com/mattpocock/skills/issues/852)）。
+
+## 1.3.1
+
+### Patch Changes
+
+- [#1121](https://github.com/mattpocock/skills/pull/1121) [`c5b9869`](https://github.com/mattpocock/skills/commit/c5b98691982c4f0d3a5e40ab09566b3b84721e00) 感谢 [@mattpocock](https://github.com/mattpocock)！ `ask-matt` 不再声称 `diagnosing-bugs` 会在事后分析中交给 `improve-codebase-architecture`，因为这一步已移除。它现在指引你在修复后使用 `/retro`，思考怎样避免该 bug；若发现缺少接缝，则使用 `/improve-codebase-architecture`。`diagnosing-bugs` 文档页也移除了同一条过时交接。感谢 @Ygilany 指出（[#1117](https://github.com/mattpocock/skills/issues/1117)）。
+
+## 1.3.0
+
+### Minor Changes
+
+- [#1120](https://github.com/mattpocock/skills/pull/1120) [`2aecca1`](https://github.com/mattpocock/skills/commit/2aecca12ea9ff047f76c8178cb64dfeafd192abe) 感谢 [@mattpocock](https://github.com/mattpocock)！ 将 **`implement-spec`** 从开发中提升到 **Engineering** 桶，随 Claude Code 插件发布，获得文档页，并由 `ask-matt` 将其路由为逐票据 `implement` 的并行替代方案。
+
+  `implement-spec`（用户调用型）在一次运行中实现整个规格。它将票据读作**任务图**，在已就绪的**前沿**上，用各自独立工作树中的实现子智能体并行工作，把所有成果汇入一个**集成分支**，最终以 `code-review` 收尾。在提升前完成了以下调整：
+
+  - 目标现在是集成分支，而非 PR。只有问题追踪器通过 PR 关闭工作，或你要求创建 PR 时，才会打开草稿 PR，并且必须等首次合并之后（没有领先 main 的提交就无法打开 PR）。没有 PR 时，按追踪器关闭工作的方式解决票据。
+  - 和其他技能一样，它指向问题追踪器；未提供时要求你运行 `/setup-matt-pocock-skills`，而非悄悄默认使用 `gh`。
+  - 每个实现子智能体确认自己的工作树基于集成分支，用 `tdd` 实现票据，并在报告完成前将集成分支最新提交合入自己的分支，使每次合并都是快进合并。
+
+- [#1120](https://github.com/mattpocock/skills/pull/1120) [`2aecca1`](https://github.com/mattpocock/skills/commit/2aecca12ea9ff047f76c8178cb64dfeafd192abe) 感谢 [@mattpocock](https://github.com/mattpocock)！ 将 **`pr`** 提升到 **Engineering** 桶，随 Claude Code 插件发布，获得文档页，并由 `ask-matt` 将其路由为撰写 PR 正文的收尾步骤。
+
+  `pr`（模型调用型）规定 pull request 正文应有的结构：用能解释改动的最小可视化作摘要（伪代码、调用树、文件树、Mermaid、diff），提供证明其有效的前后对比证据，并判断合并危险性（单向门或双向门，以及影响范围）。Summary 的可视化改编自 Dex Horthy 的 `show-me`，在技能的 `CREDITS.md` 中署名致谢。
+
+- [#1120](https://github.com/mattpocock/skills/pull/1120) [`2aecca1`](https://github.com/mattpocock/skills/commit/2aecca12ea9ff047f76c8178cb64dfeafd192abe) 感谢 [@mattpocock](https://github.com/mattpocock)！ 将 **`retro`** 提升到 **Engineering** 桶，随 Claude Code 插件发布，获得文档页，并由 `ask-matt` 将其路由为主流程的最后一步，位于 `code-review` 之后。
+
+  `retro`（用户调用型）回顾一次编码会话，建议修改智能体的环境，而非代码：导航指针、自动化检查、编码标准、引导文件、工具使用经济性、信息访问。它先对每项编码标准发现分类：机械性违规应采用确定性检查（linter 规则、pre-commit hook 或 CI job），`CODING_STANDARDS.md` 只保留真正需要判断的情况。仓库完全没有护栏，本身就是一项发现。
+
+- [#1120](https://github.com/mattpocock/skills/pull/1120) [`daa01d8`](https://github.com/mattpocock/skills/commit/daa01d8aa68ad5c61b68970ec2018d0ce9567be6) 感谢 [@mattpocock](https://github.com/mattpocock)！ 移除 **`resolving-merge-conflicts`** 技能。它已不再需要，也没有替代技能：智能体无需专门技能即可处理进行中的 merge 或 rebase 冲突。它从 Claude Code 插件、README 和 `ask-matt` 路由中移除。其文档页 `https://aihero.dev/skills-resolving-merge-conflicts` 保留，并标记为归档。
+
+- [#1120](https://github.com/mattpocock/skills/pull/1120) [`006a52b`](https://github.com/mattpocock/skills/commit/006a52be23e0178375e083e30535fa8224471f3e) 感谢 [@mattpocock](https://github.com/mattpocock)！ 将领域文档约定 `CONTEXT.md`/`CONTEXT-MAP.md` 重命名为 `GLOSSARY.md`/`GLOSSARY-MAP.md`，覆盖所有读取和写入它的技能（`domain-modeling`、`grill-with-docs`、`improve-codebase-architecture`、`setup-matt-pocock-skills`、`triage`、`tdd`、`diagnosing-bugs`、`ask-matt`、`codebase-design`、`wait-what`、`pr`）、文档页和本仓库的根术语表。
+
+  如果你已有此变更之前的 `CONTEXT.md`（或 `CONTEXT-MAP.md`），请用 `git mv` 改为新名称：此后技能只查找 `GLOSSARY.md`/`GLOSSARY-MAP.md`。
+
+### Patch Changes
+
+- [#848](https://github.com/mattpocock/skills/pull/848) [`f02e2ed`](https://github.com/mattpocock/skills/commit/f02e2ed3624d031272f8547742d23bf6bca8b072) 感谢 [@mattpocock](https://github.com/mattpocock)！ domain-modeling：当讨论代码库术语，或直接编写、编辑 GLOSSARY.md 或 ADR 时触发，替代较窄的「明确领域术语或通用语言」／「记录架构决策」表述。同时移除「另一个技能需要维护领域模型」这一限定，因为这是调用方技能需要明确说明的职责，而非本描述的职责。
+
+- [#911](https://github.com/mattpocock/skills/pull/911) [`4f28947`](https://github.com/mattpocock/skills/commit/4f289474bad013fe2be8f8769d733f59d9103d6b) 感谢 [@mattpocock](https://github.com/mattpocock)！ 为 `to-spec`、`code-review`、`setup-matt-pocock-skills`、`writing-fragments`、`writing-shape` 和 `wait-what` 的 frontmatter `description` 加上引号。[#905](https://github.com/mattpocock/skills/issues/905) 清理长破折号后留下了未加引号的「冒号加空格」，使各块成为无效 YAML，导致 `skills.sh` 在发现阶段跳过这六个技能，无法通过 `npx skills` 列出或安装。
+
+- [#917](https://github.com/mattpocock/skills/pull/917) [`85f83d3`](https://github.com/mattpocock/skills/commit/85f83d3fde1d3a90d5c9a657f6998c79a6c37308) 感谢 [@mattpocock](https://github.com/mattpocock)！ grilling：更新轮次模板，让连续问题之间用水平分隔线（`---`）隔开，不再连在一起。
+
+- [#879](https://github.com/mattpocock/skills/pull/879) [`d419977`](https://github.com/mattpocock/skills/commit/d419977fe07d9e1607d3523f3579310bbb076b93) 感谢 [@mattpocock](https://github.com/mattpocock)！ grilling：从 `SKILL.md` 中移除长破折号，改用冒号和分号，使指令读起来像普通文字。
+
+- [#905](https://github.com/mattpocock/skills/pull/905) [`e6e9577`](https://github.com/mattpocock/skills/commit/e6e957797d8cceb5b351c0dc840369523f9fb8fb) 感谢 [@mattpocock](https://github.com/mattpocock)！ 移除仓库散文中的所有长破折号（文档、`SKILL.md` 文件、ADR、`README.md`、脚本、JSON/YAML 元数据），根据句意手动改用逗号、冒号、句号、括号或连词，而非机械替换字符。`CLAUDE.md`/`AGENTS.md` 现在规定不要重新引入它们。
+
+- [#878](https://github.com/mattpocock/skills/pull/878) [`e3e547b`](https://github.com/mattpocock/skills/commit/e3e547b57d549110a0aa6ff40fd7b871c01c76c9) 感谢 [@mattpocock](https://github.com/mattpocock)！ 在 `code-review`、`diagnosing-bugs`、`grill-with-docs`、`grill-me`、`improve-codebase-architecture`、`tdd`、`to-spec`、`to-tickets`、`triage` 和 `wayfinder` 中，将跨技能调用统一为明确的「调用 Skill 工具」指令，不再仅使用 `/skill` 式文字。
+
+  - 技能只在文字中点名另一个技能（「运行 `/grilling` 技能」），并不能可靠地触发加载。这正是 `grill-with-docs` 最常被报告的问题背后已记录的薄弱点。直接点名工具（`Call the Skill tool with "grilling"`）旨在提高触发率。去掉开头的 `/` 也使指令更中立于运行环境，不再假设 Claude Code 的触发语法。
+  - 某一步需要多个技能时，明确写成多次调用（「分别为 `grilling` 和 `domain-modeling` 调用两次 Skill 工具」），而不是一次调用携带两个名字。
+  - 在 `.agents/invocation.md` 中记录该约定，供后续技能遵循。
+
+- [#880](https://github.com/mattpocock/skills/pull/880) [`1dab982`](https://github.com/mattpocock/skills/commit/1dab98299c3b81f560026c01b7ebf55ed5d91373) 感谢 [@mattpocock](https://github.com/mattpocock)！ 阻止技能尝试通过 Skill 工具触达用户调用型技能：修复 `to-spec`、`wayfinder`、`to-tickets`、`triage`、`code-review` 和 `diagnosing-bugs` 中违反 `.agents/invocation.md`「其他技能都不能调用它」不变量的跨技能引用。
+
+  - `to-spec`、`wayfinder`、`to-tickets`、`triage` 和 `code-review` 各自有一项前提（「……若未提供，运行 `/setup-matt-pocock-skills`」），PR [#878](https://github.com/mattpocock/skills/issues/878) 将它们改成了字面上的 `Call the Skill tool with "setup-matt-pocock-skills"` 指令。`setup-matt-pocock-skills` 是用户调用型，因此这些技能无论自身属于哪种调用型，都无法调用它。将这五处全部改为要求智能体告知人类运行该技能。
+  - `diagnosing-bugs` 阶段 6 的事后分析也以同样方式交给 `improve-codebase-architecture`（同样是用户调用型），而这是一个自主、经常无人值守的修 bug 流程，没有人在场发现调用失败。直接移除交接，而非软化表述，因为实际中它很少成功触发。阶段 6 现在只做「清理」，机械检查清单保持不变。
+  - 在 `.agents/invocation.md` 的「它们之间的依赖」中加入例外说明：`Call the Skill tool with "name"` 约定只在所指技能是模型调用型时成立。这一小节由 PR [#878](https://github.com/mattpocock/skills/issues/878) 引入，但未与其上方八行处的用户／模型调用型不变量协调；这正是问题扩散到六处调用点而非仅一处的主要原因。
+
+  修复 [#453](https://github.com/mattpocock/skills/issues/453)。
+
+- [#904](https://github.com/mattpocock/skills/pull/904) [`594f0f8`](https://github.com/mattpocock/skills/commit/594f0f83188921a60d45d63d6cdac509de20df2c) 感谢 [@mattpocock](https://github.com/mattpocock)！ wait-what：当仓库通过索引管理多份上下文，而非只有根目录的一份 `GLOSSARY.md` 时，沿着 `GLOSSARY-MAP.md` 找到正确的 `GLOSSARY.md`。
+
 ## 1.2.3
 
 ### Patch Changes

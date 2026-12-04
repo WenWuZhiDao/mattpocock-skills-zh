@@ -1,0 +1,5 @@
+interface:
+  display_name: "幕僚长"
+  short_description: "把工作委派给全新的子代理，并把从中学到的内容记入带日期的 wiki"
+policy:
+  allow_implicit_invocation: false

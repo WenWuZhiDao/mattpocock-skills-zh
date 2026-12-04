@@ -4,4 +4,4 @@ description: 一场不留情面的访谈，用于打磨计划或设计，同时�
 disable-model-invocation: true
 ---
 
-运行一次 `/grilling` 会话，使用 `/domain-modeling` 技能。
+调用两次 Skill 工具，分别传入 "grilling" 和 "domain-modeling"。

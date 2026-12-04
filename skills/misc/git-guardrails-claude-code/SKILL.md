@@ -78,7 +78,7 @@ description: 设置 Claude Code 钩子，在危险的 git 命令（push、reset 
 }
 ```
 
-如果设置文件已存在，将该钩子合并进现有的 `hooks.PreToolUse` 数组——不要覆盖其他设置。
+如果设置文件已存在，将该钩子合并进现有的 `hooks.PreToolUse` 数组。不要覆盖其他设置。
 
 ### 4. 询问是否自定义
 

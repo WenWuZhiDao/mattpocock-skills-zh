@@ -1,0 +1,14 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 问题或「如何……？」
+    url: https://github.com/mattpocock/skills/discussions/categories/q-a
+    about: 请在 Q&A 提问。Issues 仅用于 bug 和对现有技能的修改。
+  - name: 新技能想法，或想贡献一个技能
+    url: https://github.com/mattpocock/skills/discussions/categories/ideas
+    about: 请发到 Ideas。新增技能不以 issue 开始。
+  - name: 支持另一种运行环境或问题追踪器
+    url: https://github.com/mattpocock/skills/discussions/categories/ideas
+    about: 请发到 Ideas。先阅读范围外说明，大多数追踪器已被排除。
+  - name: 我的请求是否超出范围？
+    url: https://github.com/mattpocock/skills/blob/main/SCOPE.md
+    about: 每个 issue 必须达到的标准，以及本仓库已经决定不接受的请求。
